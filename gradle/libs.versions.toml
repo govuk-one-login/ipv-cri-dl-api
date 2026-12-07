@@ -43,7 +43,7 @@ cucumber = "8.0.4"
 selenium = "4.54.0"
 axe_core_selenium = "4.14.0"
 restassured =  "6.3.0"
-aws_cdk_lib = "2.120.0"
+aws_cdk_lib = "2.278.0"
 
 [libraries]
 # AWS SDK

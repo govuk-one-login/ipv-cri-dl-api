@@ -144,9 +144,6 @@ public class DrivingLicencePageObject extends UniversalSteps {
     @FindBy(id = "consentCheckbox")
     public WebElement consentDVLACheckbox;
 
-    @FindBy(xpath = "//button[@class='govuk-button button']")
-    public WebElement continuebutton;
-
     @FindBy(xpath = "//*[@id=\"confirmDetails\"]")
     public WebElement correctDetailsRadioButton;
 
@@ -257,7 +254,7 @@ public class DrivingLicencePageObject extends UniversalSteps {
 
     public void clickOnIDoNotHaveAUKDrivingLicenceRadioButton() {
         noDLRadioBtn.click();
-        BrowserUtils.clickAndWaitForNavigation(continuebutton);
+        BrowserUtils.clickAndWaitForNavigation(ctButton);
     }
 
     public void noSelectContinue() {

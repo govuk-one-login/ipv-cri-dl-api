@@ -13,7 +13,7 @@ public class DVLAAndDVADrivingLicenceStepDefs extends DrivingLicencePageObject {
 
     @When("User clicks on continue and waits for page navigation")
     public void user_clicks_on_continue_and_waits_for_page_navigation() {
-        BrowserUtils.clickAndWaitForNavigation(continuebutton);
+        BrowserUtils.clickAndWaitForNavigation(ctButton);
     }
 
     @When("User clicks the DVA consent checkbox")

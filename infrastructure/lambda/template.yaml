@@ -97,6 +97,11 @@ Conditions:
           - !Ref ParameterPrefix
           - "none"
 
+  CreateTestResourcesParam:
+    Fn::And:
+      - !Condition IsDeployedFromPipeline
+      - !Not [!Condition IsProdEnvironment]
+
   CreateMockTxmaResources:
     Fn::And:
       - !Equals [!Ref Environment, "dev"]
@@ -1268,6 +1273,19 @@ Resources:
       ManagedPolicyArns:
         - arn:aws:iam::aws:policy/service-role/AWSCodeDeployRoleForLambda
       PermissionsBoundary: !If [UsePermissionsBoundary, !Ref PermissionsBoundary,!Ref AWS::NoValue]
+
+  #############################
+  # Common stack name lookup for test-resources (ipv-cri-test-infrastructure)
+  # (this is common-lambdas currently but will eventually be oauth common so have called it that)
+  #############################
+  OAuthCommonStackNameParam:
+    Type: AWS::SSM::Parameter
+    Condition: CreateTestResourcesParam
+    Properties:
+      Name: /common-cri/oauth-common/stack-name
+      Type: String
+      Value: !Ref CommonStackName
+      Description: The common stack used for OAuth. Only required for test-resources.
 
   #############################
   # New consumer queue for testing TxMA header
